@@ -175,7 +175,8 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         String path = request.getURI().getPath();
         return (path.equals("/api/v1/events") && request.getMethod() == org.springframework.http.HttpMethod.POST)
                 || (path.matches("/api/v1/events/[^/]+/branding/(logo|banner)")
-                    && request.getMethod() == org.springframework.http.HttpMethod.POST)
+                    && (request.getMethod() == org.springframework.http.HttpMethod.POST
+                        || request.getMethod() == org.springframework.http.HttpMethod.DELETE))
                 || (path.equals("/api/v1/bookings/tickets/validate")
                     && request.getMethod() == org.springframework.http.HttpMethod.POST);
     }
